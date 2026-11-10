@@ -51,11 +51,13 @@ registerForm.addEventListener('submit', (e) => {
     const role = getSelectedRole(registerScreen);
 
     let users = JSON.parse(localStorage.getItem('registeredUsers')) || [];
-    const userExists = users.some(u => u.username.toLowerCase() === username.toLowerCase());
-    if (userExists) {
-    alert('¡El nombre de usuario ya está registrado! Por favor elige otro.');
-    return;
+    const error = validarUsuario(username, users);
+    const msg = document.getElementById('reg-username-error');
+    if (error !== '') {
+        msg.textContent = error;
+        return;
     }
+    msg.textContent = '';
 
     users.push({ username, password, role });
     localStorage.setItem('registeredUsers', JSON.stringify(users));
@@ -63,6 +65,10 @@ registerForm.addEventListener('submit', (e) => {
     alert('¡Registro exitoso! Ahora puedes iniciar sesión con tu usuario y rol.');
     registerForm.reset();
     showScreen(loginScreen);
+});
+
+document.getElementById('reg-username').addEventListener('input', () => {
+    document.getElementById('reg-username-error').textContent = '';
 });
 
 loginForm.addEventListener('submit', (e) => {
@@ -124,6 +130,23 @@ logoutBtn.addEventListener('click', () => {
 });
 
   // Funciones Auxiliares
+
+function validarUsuario(username, users) {
+    if (username === '') {
+        return 'Escribe un usuario';
+    }
+    if (username.length < 4 || username.length > 20) {
+        return 'Debe tener entre 4 y 20 caracteres';
+    }
+    if (!/^[A-Za-z0-9_]+$/.test(username)) {
+        return 'Solo letras, números y _';
+    }
+    if (users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+        return 'Ese usuario ya existe';
+    }
+    return '';
+}
+  
 function showScreen(screenToShow) {
     loginScreen.style.display = 'none';
     registerScreen.style.display = 'none';
