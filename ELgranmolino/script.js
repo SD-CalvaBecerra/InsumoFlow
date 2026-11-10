@@ -1,0 +1,152 @@
+document.addEventListener('DOMContentLoaded', () => {
+const loginScreen = document.getElementById('login-screen');
+const registerScreen = document.getElementById('register-screen');
+const forgotScreen = document.getElementById('forgot-screen');
+const mainScreen = document.getElementById('main-screen');
+
+const loginForm = document.getElementById('loginForm');
+const registerForm = document.getElementById('registerForm');
+const forgotForm = document.getElementById('forgotForm');
+
+const toRegisterLink = document.getElementById('to-register');
+const toForgotLink = document.getElementById('to-forgot');
+const toLoginLinks = document.querySelectorAll('.to-login');
+
+const logoutBtn = document.getElementById('logoutBtn');
+const welcomeUser = document.getElementById('welcome-user');
+
+setupRoleSelector('#login-screen');
+setupRoleSelector('#register-screen');
+setupRoleSelector('#forgot-screen');
+
+const activeSession = JSON.parse(localStorage.getItem('activeSession'));
+if (activeSession && activeSession.isLoggedIn) {
+    showScreen(mainScreen);
+    welcomeUser.textContent = `${activeSession.username} (${activeSession.role})`;
+} else {
+    showScreen(loginScreen);
+}
+
+toRegisterLink.addEventListener('click', (e) => {
+    e.preventDefault();
+    showScreen(registerScreen);
+});
+
+toForgotLink.addEventListener('click', (e) => {
+    e.preventDefault();
+    showScreen(forgotScreen);
+});
+
+toLoginLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+    e.preventDefault();
+    showScreen(loginScreen);
+    });
+});
+
+registerForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const username = document.getElementById('reg-username').value.trim();
+    const password = document.getElementById('reg-password').value.trim();
+    const role = getSelectedRole(registerScreen);
+
+    let users = JSON.parse(localStorage.getItem('registeredUsers')) || [];
+    const userExists = users.some(u => u.username.toLowerCase() === username.toLowerCase());
+    if (userExists) {
+    alert('¡El nombre de usuario ya está registrado! Por favor elige otro.');
+    return;
+    }
+
+    users.push({ username, password, role });
+    localStorage.setItem('registeredUsers', JSON.stringify(users));
+
+    alert('¡Registro exitoso! Ahora puedes iniciar sesión con tu usuario y rol.');
+    registerForm.reset();
+    showScreen(loginScreen);
+});
+
+loginForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const username = document.getElementById('login-username').value.trim();
+    const password = document.getElementById('login-password').value.trim();
+    const role = getSelectedRole(loginScreen);
+
+    let users = JSON.parse(localStorage.getItem('registeredUsers')) || [];
+    const validUser = users.find(
+    u => u.username.toLowerCase() === username.toLowerCase() && 
+        u.password === password && 
+        u.role === role
+    );
+
+    if (validUser) {
+    const sessionData = {
+        username: validUser.username,
+        role: validUser.role,
+        isLoggedIn: true
+    };
+    localStorage.setItem('activeSession', JSON.stringify(sessionData));
+
+    welcomeUser.textContent = `${validUser.username} (${validUser.role})`;
+    showScreen(mainScreen);
+    loginForm.reset();
+    } else {
+    alert('Datos incorrectos. Verifica que el Usuario, la Contraseña y el Rol seleccionado coincidan.');
+    }
+});
+
+  // 5. Olvidaste tu contraseña (Actualizar clave por Usuario y Rol)
+forgotForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const username = document.getElementById('forgot-username').value.trim();
+    const newPassword = document.getElementById('forgot-new-password').value.trim();
+    const role = getSelectedRole(forgotScreen);
+
+    let users = JSON.parse(localStorage.getItem('registeredUsers')) || [];
+
+    const userIndex = users.findIndex(
+    u => u.username.toLowerCase() === username.toLowerCase() && u.role === role
+    );
+
+    if (userIndex !== -1) {
+    users[userIndex].password = newPassword;
+    localStorage.setItem('registeredUsers', JSON.stringify(users));
+    alert('¡Contraseña actualizada correctamente! Ahora puedes iniciar sesión.');
+    forgotForm.reset();
+    showScreen(loginScreen);
+    } else {
+    alert('No se encontró ningún usuario con ese nombre y rol registrado.');
+    }
+});
+
+logoutBtn.addEventListener('click', () => {
+    localStorage.removeItem('activeSession');
+    showScreen(loginScreen);
+});
+
+  // Funciones Auxiliares
+function showScreen(screenToShow) {
+    loginScreen.style.display = 'none';
+    registerScreen.style.display = 'none';
+    forgotScreen.style.display = 'none';
+    mainScreen.style.display = 'none';
+
+    screenToShow.style.display = 'flex';
+}
+
+function setupRoleSelector(containerSelector) {
+    const container = document.querySelector(containerSelector);
+    const roleButtons = container.querySelectorAll('.role-btn');
+
+    roleButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+        roleButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    });
+    });
+}
+
+function getSelectedRole(container) {
+    const activeRoleBtn = container.querySelector('.role-btn.active');
+    return activeRoleBtn ? activeRoleBtn.getAttribute('data-role') : 'Administrador';
+}
+});

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Gran Molino</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="mobile-frame">
+    <div class="overlay">
+    <div id="login-screen">
+        <div class="logo-container">
+        <i class="fa-solid fa-wheat-awn logo-icon"></i>
+        <div class="logo-title">EL GRAN<br>MOLINO</div>
+        </div>
+
+        <form id="loginForm">
+        <div class="form-group">
+            <div class="badge-label"><i class="fa-regular fa-user"></i> USUARIO</div>
+            <input type="text" id="login-username" class="input-box" placeholder="Ingresa tu usuario" required>
+        </div>
+
+        <div class="form-group">
+            <div class="badge-label"><i class="fa-solid fa-lock"></i> CONTRASEÑA</div>
+            <input type="password" id="login-password" class="input-box" placeholder="********" required>
+        </div>
+
+        <div class="role-section">
+            <div class="badge-label"><i class="fa-solid fa-gear"></i> ROL QUE CUMPLES</div>
+            <div class="roles-grid">
+            <button type="button" class="role-btn active" data-role="Administrador">Administrador</button>
+            <button type="button" class="role-btn" data-role="Panadero">Panadero</button>
+            <button type="button" class="role-btn" data-role="Recepción">Recepción</button>
+            </div>
+        </div>
+
+        <button type="submit" class="btn-submit">INGRESAR</button>
+        </form>
+
+        <div class="auth-links">
+        <a href="#" id="to-register" class="link-action">¿No tienes cuenta? Regístrate</a>
+        <a href="#" id="to-forgot" class="forgot-pwd">¿Olvidaste tu contraseña?</a>
+        </div>
+    </div>
+
+    <div id="register-screen" style="display: none;">
+        <div class="logo-container">
+        <i class="fa-solid fa-user-plus logo-icon"></i>
+        <div class="logo-title">NUEVO<br>USUARIO</div>
+        </div>
+
+        <form id="registerForm">
+        <div class="form-group">
+            <div class="badge-label"><i class="fa-regular fa-user"></i> NUEVO USUARIO</div>
+            <input type="text" id="reg-username" class="input-box" placeholder="Crea tu usuario" required>
+        </div>
+
+        <div class="form-group">
+            <div class="badge-label"><i class="fa-solid fa-lock"></i> CONTRASEÑA</div>
+            <input type="password" id="reg-password" class="input-box" placeholder="Crea una contraseña" required>
+        </div>
+
+        <div class="role-section">
+            <div class="badge-label"><i class="fa-solid fa-gear"></i> ROL ASIGNADO</div>
+            <div class="roles-grid">
+            <button type="button" class="role-btn active" data-role="Administrador">Administrador</button>
+            <button type="button" class="role-btn" data-role="Panadero">Panadero</button>
+            <button type="button" class="role-btn" data-role="Recepción">Recepción</button>
+            </div>
+        </div>
+
+        <button type="submit" class="btn-submit">REGISTRARSE</button>
+        </form>
+
+        <div class="auth-links">
+        <a href="#" class="to-login link-action">¿Ya tienes cuenta? Inicia sesión</a>
+        </div>
+    </div>
+    <div id="forgot-screen" style="display: none;">
+        <div class="logo-container">
+        <i class="fa-solid fa-key logo-icon"></i>
+        <div class="logo-title">RECUPERAR<br>CLAVE</div>
+        </div>
+
+        <form id="forgotForm">
+        <div class="form-group">
+            <div class="badge-label"><i class="fa-regular fa-user"></i> USUARIO</div>
+            <input type="text" id="forgot-username" class="input-box" placeholder="Tu usuario registrado" required>
+        </div>
+
+        <div class="role-section">
+            <div class="badge-label"><div style="display:inline;"><i class="fa-solid fa-gear"></i> ROL ASOCIADO</div></div>
+            <div class="roles-grid">
+            <button type="button" class="role-btn active" data-role="Administrador">Administrador</button>
+            <button type="button" class="role-btn" data-role="Panadero">Panadero</button>
+            <button type="button" class="role-btn" data-role="Recepción">Recepción</button>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="badge-label"><i class="fa-solid fa-lock"></i> NUEVA CONTRASEÑA</div>
+            <input type="password" id="forgot-new-password" class="input-box" placeholder="Escribe nueva clave" required>
+        </div>
+
+        <button type="submit" class="btn-submit">ACTUALIZAR CLAVE</button>
+        </form>
+
+        <div class="auth-links">
+        <a href="#" class="to-login link-action">Volver al inicio de sesión</a>
+        </div>
+    </div>
+
+<div id="main-screen" style="display: none;">
+        <div class="header">
+        <div class="header-title">
+            <div class="header-logo"><i class="fa-solid fa-wheat-awn"></i></div>
+            <span id="welcome-user">EL GRAN MOLINO</span>
+        </div>
+        <i class="fa-solid fa-right-from-bracket logout-btn" id="logoutBtn" title="Cerrar Sesión"></i>
+        </div>
+
+        <div class="dashboard-content">
+        <div class="kpi-grid">
+            <div class="kpi-card">
+            <div class="kpi-title">Bajo stock</div>
+            <div class="kpi-value">7</div>
+            </div>
+            <div class="kpi-card">
+            <div class="kpi-title">Por vencer</div>
+            <div class="kpi-value">4</div>
+            </div>
+            <div class="kpi-card">
+            <div class="kpi-title">Mermas del mes</div>
+            <div class="kpi-value">23</div>
+            </div>
+            <div class="kpi-card">
+            <div class="kpi-title">Pérdida</div>
+            <div class="kpi-value">S/ 412</div>
+            </div>
+        </div>
+
+        <div class="section-title">ALERTAS</div>
+
+        <div class="alert-card">
+            <span>Mantequilla lote 0412 vence en 2 días</span>
+            <span class="tag tag-critical">Crítico</span>
+        </div>
+
+        <div class="alert-card">
+            <span>Levadura fresca vence en 5 días</span>
+            <span class="tag tag-soon">Pronto</span>
+        </div>
+
+        <div class="alert-card">
+            <span>Harina panadera 18 kg (mín. 50)</span>
+            <span class="tag tag-low">Stock bajo</span>
+        </div>
+        <div class="section-title">MERMAS POR MOTIVO</div>
+
+        <div class="chart-container">
+            <div class="chart-item">
+            <span class="chart-label">Vencimiento</span>
+            <div class="chart-bar-bg"><div class="chart-bar-fill" style="width: 80%;"></div></div>
+            <span class="chart-val">S/ 170</span>
+            </div>
+
+            <div class="chart-item">
+            <span class="chart-label">Error de producción</span>
+            <div class="chart-bar-bg"><div class="chart-bar-fill" style="width: 55%;"></div></div>
+            <span class="chart-val">S/ 110</span>
+            </div>
+
+            <div class="chart-item">
+            <span class="chart-label">Mal almacenamiento</span>
+            <div class="chart-bar-bg"><div class="chart-bar-fill" style="width: 35%;"></div></div>
+            <span class="chart-val">S/ 72</span>
+            </div>
+        </div>
+        </div>
+        <div class="bottom-nav">
+        <div class="nav-item">
+            <i class="fa-regular fa-clipboard"></i>
+            <span>Proveedores</span>
+        </div>
+        <div class="nav-item">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span>ALERTAS</span>
+        </div>
+        <div class="nav-item active">
+            <i class="fa-solid fa-house"></i>
+            <span>INICIO</span>
+        </div>
+        <div class="nav-item">
+            <i class="fa-solid fa-boxes-stacked"></i>
+            <span>STOCK</span>
+        </div>
+        <div class="nav-item">
+            <i class="fa-solid fa-circle-plus"></i>
+            <span>MERMA</span>
+        </div>
+        </div>
+    </div>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
