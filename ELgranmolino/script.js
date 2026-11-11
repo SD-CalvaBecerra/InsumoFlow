@@ -127,19 +127,29 @@ forgotForm.addEventListener('submit', (e) => {
 
     let users = JSON.parse(localStorage.getItem('registeredUsers')) || [];
 
-    const userIndex = users.findIndex(
-    u => u.username.toLowerCase() === username.toLowerCase() && u.role === role
-    );
+    const userIndex = users.findIndex(u => u.username.toLowerCase() === username.toLowerCase());
 
-    if (userIndex !== -1) {
+    if (userIndex === -1) {
+        alert('Error: El usuario no existe.');
+        return;
+    }
+
+    if (users[userIndex].role !== role) {
+        alert('Error: El rol seleccionado no corresponde al usuario.');
+        return;
+    }
+
+    if (newPassword.length < 6) {
+        alert('Error: La nueva contraseña es muy débil (debe tener al menos 6 caracteres).');
+        return;
+    }
+
     users[userIndex].password = newPassword;
     localStorage.setItem('registeredUsers', JSON.stringify(users));
-    alert('¡Contraseña actualizada correctamente! Ahora puedes iniciar sesión.');
+
+    alert('¡Éxito! Contraseña actualizada correctamente.');
     forgotForm.reset();
     showScreen(loginScreen);
-    } else {
-    alert('No se encontró ningún usuario con ese nombre y rol registrado.');
-    }
 });
 
 logoutBtn.addEventListener('click', () => {
