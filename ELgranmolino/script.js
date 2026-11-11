@@ -44,22 +44,32 @@ toLoginLinks.forEach(link => {
     });
 });
 
-registerForm.addEventListener('submit', (e) => {
-    e.preventDefault();
+registerForm.addEventListener('submit', (e) => {e.preventDefault();
     const username = document.getElementById('reg-username').value.trim();
     const password = document.getElementById('reg-password').value.trim();
     const role = getSelectedRole(registerScreen);
-
     let users = JSON.parse(localStorage.getItem('registeredUsers')) || [];
     const userExists = users.some(u => u.username.toLowerCase() === username.toLowerCase());
-    if (userExists) {
-    alert('¡El nombre de usuario ya está registrado! Por favor elige otro.');
-    return;
+    if (userExists) {alert('¡El nombre de usuario ya está registrado! Por favor elige otro.');
+        return;
     }
-
+    if (password.length < 8) {alert('La contraseña debe tener un mínimo de 8 caracteres.');
+        return;
+    }
+    if (!/[A-Z]/.test(password)) {alert('La contraseña debe contener al menos una letra mayúscula.');
+        return;
+    }
+    if (!/[a-z]/.test(password)) {alert('La contraseña debe contener al menos una letra minúscula.');
+        return;
+    }
+    if (!/\d/.test(password)) {alert('La contraseña debe contener al menos un número.');
+        return;
+    }
+    if (!/[@$!%*?&._#]/.test(password)) {alert('La contraseña debe contener al menos un carácter especial (por ejemplo, @, # o !).');
+        return;
+    }
     users.push({ username, password, role });
     localStorage.setItem('registeredUsers', JSON.stringify(users));
-
     alert('¡Registro exitoso! Ahora puedes iniciar sesión con tu usuario y rol.');
     registerForm.reset();
     showScreen(loginScreen);
@@ -93,8 +103,6 @@ loginForm.addEventListener('submit', (e) => {
     alert('Datos incorrectos. Verifica que el Usuario, la Contraseña y el Rol seleccionado coincidan.');
     }
 });
-
-  // 5. Olvidaste tu contraseña (Actualizar clave por Usuario y Rol)
 forgotForm.addEventListener('submit', (e) => {
     e.preventDefault();
     const username = document.getElementById('forgot-username').value.trim();
@@ -122,8 +130,6 @@ logoutBtn.addEventListener('click', () => {
     localStorage.removeItem('activeSession');
     showScreen(loginScreen);
 });
-
-  // Funciones Auxiliares
 function showScreen(screenToShow) {
     loginScreen.style.display = 'none';
     registerScreen.style.display = 'none';
