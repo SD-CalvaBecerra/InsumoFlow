@@ -67,31 +67,43 @@ registerForm.addEventListener('submit', (e) => {
 
 loginForm.addEventListener('submit', (e) => {
     e.preventDefault();
+
     const username = document.getElementById('login-username').value.trim();
     const password = document.getElementById('login-password').value.trim();
     const role = getSelectedRole(loginScreen);
 
-    let users = JSON.parse(localStorage.getItem('registeredUsers')) || [];
-    const validUser = users.find(
-    u => u.username.toLowerCase() === username.toLowerCase() && 
-        u.password === password && 
-        u.role === role
+    const users = JSON.parse(localStorage.getItem('registeredUsers')) || [];
+
+    const registeredUser = users.find(
+        u => u.username.toLowerCase() === username.toLowerCase()
     );
 
-    if (validUser) {
+    if (!registeredUser) {
+        alert('Usuario no registrado. Verifica el nombre de usuario.');
+        return;
+    }
+
+    if (registeredUser.password !== password) {
+        alert('Contraseña incorrecta. Inténtalo nuevamente.');
+        return;
+    }
+
+    if (registeredUser.role !== role) {
+        alert('El rol seleccionado no corresponde al usuario.');
+        return;
+    }
+
     const sessionData = {
-        username: validUser.username,
-        role: validUser.role,
+        username: registeredUser.username,
+        role: registeredUser.role,
         isLoggedIn: true
     };
-    localStorage.setItem('activeSession', JSON.stringify(sessionData));
 
-    welcomeUser.textContent = `${validUser.username} (${validUser.role})`;
+    localStorage.setItem('activeSession', JSON.stringify(sessionData));
+    welcomeUser.textContent = `${registeredUser.username} (${registeredUser.role})`;
     showScreen(mainScreen);
     loginForm.reset();
-    } else {
-    alert('Datos incorrectos. Verifica que el Usuario, la Contraseña y el Rol seleccionado coincidan.');
-    }
+
 });
 
   // 5. Olvidaste tu contraseña (Actualizar clave por Usuario y Rol)
