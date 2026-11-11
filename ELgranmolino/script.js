@@ -75,6 +75,10 @@ registerForm.addEventListener('submit', (e) => {e.preventDefault();
     showScreen(loginScreen);
 });
 
+document.getElementById('reg-username').addEventListener('input', () => {
+    document.getElementById('reg-username-error').textContent = '';
+});
+
 loginForm.addEventListener('submit', (e) => {
     e.preventDefault();
     const username = document.getElementById('login-username').value.trim();
@@ -130,6 +134,22 @@ logoutBtn.addEventListener('click', () => {
     localStorage.removeItem('activeSession');
     showScreen(loginScreen);
 });
+function validarUsuario(username, users) {
+    if (username === '') {
+        return 'Escribe un usuario';
+    }
+    if (username.length < 4 || username.length > 20) {
+        return 'Debe tener entre 4 y 20 caracteres';
+    }
+    if (!/^[A-Za-z0-9_]+$/.test(username)) {
+        return 'Solo letras, números y _';
+    }
+    if (users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+        return 'Ese usuario ya existe';
+    }
+    return '';
+}
+  
 function showScreen(screenToShow) {
     loginScreen.style.display = 'none';
     registerScreen.style.display = 'none';
