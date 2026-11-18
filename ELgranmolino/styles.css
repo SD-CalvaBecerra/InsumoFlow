@@ -331,6 +331,15 @@ form {
   width: 45px;
   text-align: right;
 }
+
+.bottom-nav a,
+.bottom-nav .nav-item {
+  text-decoration: none !important;
+}
+a {
+  text-decoration: none;
+}
+
 .bottom-nav {
   background: rgba(255, 255, 255, 0.85);
   display: flex;
@@ -358,7 +367,6 @@ form {
   color: #8c6d6d;
 }
 
-/*Mensaje de error de validación*/
 .error-msg {
   color: #c0392b;
   font-size: 11px;

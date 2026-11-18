@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El Gran Molino - Proveedores</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="proveedor.css">
+  <script src="proveedor.js" defer></script>
+</head>
+<body>
+  <div class="mobile-frame">
+    <div class="overlay">
+      <div id="main-screen">
+        <div class="header">
+          <div class="header-title">
+            <div class="header-logo"><i class="fa-solid fa-wheat-awn"></i></div>
+            <span id="welcome-user">EL GRAN MOLINO</span>
+          </div>
+          <i class="fa-solid fa-right-from-bracket logout-btn" id="logoutBtn" title="Cerrar Sesión"></i>
+        </div>
+        <main class="dashboard-content">
+          <div class="section-title">REGISTRAR SOLICITUD A PROVEEDOR</div>
+          
+          <form id="formulario" novalidate>
+            <div class="form-group">
+              <span class="badge-label">Nombre</span>
+              <input id="nombre" class="input-box" value="Pablo" required aria-describedby="error-nombre">
+              <span class="error-msg" id="error-nombre"></span>
+            </div>
+
+            <div class="form-group">
+              <span class="badge-label">Correo del Proveedor</span>
+              <input id="correo" class="input-box" type="email" placeholder="proveedor@granmolino.com" required aria-describedby="error-correo">
+              <span class="error-msg" id="error-correo"></span>
+            </div>
+
+            <div class="form-group">
+              <span class="badge-label">Descripción de Insumos</span>
+              <textarea id="descripcion" class="input-box" placeholder="Ej: Harina panadera 50kg..." required aria-describedby="error-descripcion"></textarea>
+              <span class="error-msg" id="error-descripcion"></span>
+            </div>
+
+            <div class="form-group">
+              <span class="badge-label">Prioridad</span>
+              <select id="prioridad" class="input-box">
+                <option value="normal">Normal</option>
+                <option value="urgente">Urgente</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="bloque-justificacion" hidden>
+              <span class="badge-label">Justificación de urgencia</span>
+              <textarea id="justificacion" class="input-box" aria-describedby="error-justificacion"></textarea>
+              <span class="error-msg" id="error-justificacion"></span>
+            </div>
+
+            <button type="submit" class="btn-submit">Enviar Solicitud</button>
+          </form>
+
+          <p id="mensaje" role="status"></p>
+
+          <div class="section-title" style="margin-top: 15px;">SOLICITUDES REGISTRADAS</div>
+          
+          <div class="form-group">
+            <input id="buscar" class="input-box" type="search" placeholder="Buscar por insumo o nombre...">
+          </div>
+          <p id="contador" style="font-size: 10px; color: #555; font-weight: bold;"></p>
+          
+          <div id="lista" style="display: flex; flex-direction: column; gap: 8px;"></div>
+        </main>
+        <nav class="bottom-nav">
+          <a href="proveedor.html" class="nav-item active">
+            <i class="fa-solid fa-clipboard-list"></i>
+            Proveedores
+          </a>
+          <a href="#" class="nav-item">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            Alertas
+          </a>
+          <a href="index.html" class="nav-item">
+            <i class="fa-solid fa-house"></i>
+            Inicio
+          </a>
+          <a href="#" class="nav-item">
+            <i class="fa-solid fa-boxes-stacked"></i>
+            Stock
+          </a>
+          <a href="#" class="nav-item">
+            <i class="fa-solid fa-circle-plus"></i>
+            Merma
+          </a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
