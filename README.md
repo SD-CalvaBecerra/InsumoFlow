@@ -80,4 +80,4 @@ Se verificó que el servidor local sirve los 27 archivos del ZIP. Las pruebas de
 | ZIP del código | `ELGRANMOLINO.zip` |
 | Figma | https://www.figma.com/design/5ndBKZOJOB9KYpnMBgXvH3/El-Gran-Molino?node-id=0-1&p=f&t=WMNBg4WpEyXvftuS-0  |
 | Informe y modelos Bizagi | El informe, el AS-IS y el TO-BE entregados junto con la documentación del proyecto. |
-| Publicación web | pendiente |
+| Publicación web | [Abrir El Gran Molino](https://sd-calvabecerra.github.io/InsumoFlow/ELGRANMOLINO/index.html) |
