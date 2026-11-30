@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Gran Molino - Acceso</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="mobile-shell">
+    <header class="hero-banner">
+      <div class="hero-overlay"></div>
+      <div class="logo-badge">
+        <div class="logo-icon">
+          <svg viewBox="0 0 64 64" width="38" height="38" fill="none" stroke="#18120e" stroke-width="4" stroke-linecap="round">
+            <line x1="18" y1="18" x2="46" y2="46" />
+            <line x1="46" y1="18" x2="18" y2="46" />
+            <path d="M22 14 L18 18 L22 22" />
+            <path d="M42 14 L46 18 L42 22" />
+            <path d="M22 50 L18 46 L22 42" />
+            <path d="M42 50 L46 46 L42 42" />
+            <circle cx="32" cy="14" r="2.5" fill="#18120e" stroke="none"/>
+            <circle cx="32" cy="50" r="2.5" fill="#18120e" stroke="none"/>
+          </svg>
+        </div>
+        <span class="logo-text">EL GRAN<br>MOLINO</span>
+      </div>
+    </header>
+
+    <main class="auth-container">
+      <section id="view-staff-login" class="auth-view active">
+        <h1>Acceso del personal</h1>
+        <p class="subtitle">Usa el usuario y la contraseña que te entregó la empresa.</p>
+
+        <form id="staff-login-form" autocomplete="off">
+          <div class="form-group">
+            <label for="staff-user">Usuario</label>
+            <input type="text" id="staff-user" placeholder="Ingresa tu usuario" required />
+          </div>
+          <div class="form-group">
+            <label for="staff-pass">Contraseña</label>
+            <input type="password" id="staff-pass" placeholder="Ingresa tu contraseña" required />
+          </div>
+          <p id="staff-error" class="error-msg"></p>
+          <button type="submit" id="btn-staff-submit" class="btn-primary disabled-look">Ingresar</button>
+        </form>
+
+        <div class="auth-links">
+          <button type="button" id="btn-go-recover" class="btn-link">¿Olvidaste tu contraseña?</button>
+          <button type="button" id="btn-go-admin" class="btn-outline">¿Eres administrador?</button>
+          <button type="button" id="btn-go-register" class="btn-link small-link">Registrar nuevo usuario</button>
+        </div>
+      </section>
+      <section id="view-admin-login" class="auth-view">
+        <h1>Acceso de administrador</h1>
+        <p class="subtitle">Cuenta de ejemplo para consultar y gestionar la panadería.</p>
+
+        <form id="admin-login-form" autocomplete="off">
+          <div class="form-group">
+            <label for="admin-user">Usuario</label>
+            <input type="text" id="admin-user" value="Admin" required />
+          </div>
+          <div class="form-group">
+            <label for="admin-pass">Contraseña</label>
+            <input type="password" id="admin-pass" value="12345678" required />
+          </div>
+          <p id="admin-error" class="error-msg"></p>
+          <button type="submit" class="btn-primary">Ingresar como administrador</button>
+        </form>
+
+        <div class="auth-links">
+          <button type="button" id="btn-back-staff" class="btn-link">Volver al acceso del personal</button>
+        </div>
+
+        <div class="auth-footer-notes">
+          <p>Rol asignado: Administrador<br>Stock, proveedores, avisos y reportes.</p>
+          <p class="demo-hint">Credenciales listas en localStorage (Admin / 12345678).</p>
+        </div>
+      </section>
+      <section id="view-recover" class="auth-view">
+        <h1>Recuperar acceso</h1>
+        <p class="subtitle">La empresa administra tu cuenta</p>
+
+        <div class="info-card">
+          <div class="step-item">
+            <strong>1. Contacta al administrador</strong>
+            <p>Indícale tu nombre y el usuario con el que ingresas.</p>
+          </div>
+          <div class="step-item">
+            <strong>2. Solicita restablecer tu acceso</strong>
+            <p>El administrador te entregará las instrucciones y una nueva contraseña.</p>
+          </div>
+        </div>
+
+        <p class="recover-note">Esta pantalla no envía una solicitud ni cambia tu contraseña.</p>
+
+        <button type="button" id="btn-recover-back" class="btn-primary">Volver al inicio de sesión</button>
+      </section>
+      <section id="view-register" class="auth-view">
+        <h1>Crear cuenta</h1>
+        <p class="subtitle">Registra un nuevo usuario en el sistema local.</p>
+
+        <form id="register-form" autocomplete="off">
+          <div class="form-group">
+            <label for="reg-fullname">Nombre completo</label>
+            <input type="text" id="reg-fullname" placeholder="Ej. Carlos Mendoza" required />
+          </div>
+          <div class="form-group">
+            <label for="reg-user">Usuario</label>
+            <input type="text" id="reg-user" placeholder="Ej. Carlos" required />
+          </div>
+          <div class="form-group">
+            <label for="reg-pass">Contraseña</label>
+            <input type="password" id="reg-pass" placeholder="Mínimo 8 caracteres, mayús., minús., número y símbolo" required />
+          </div>
+          <div class="form-group">
+            <label for="reg-role">Rol asignado</label>
+            <select id="reg-role">
+              <option value="Panadero">Panadero</option>
+              <option value="Administrador">Administrador</option>
+            </select>
+          </div>
+          <p id="reg-msg" class="success-msg"></p>
+          <button type="submit" class="btn-primary">Guardar cuenta</button>
+        </form>
+
+        <div class="auth-links">
+          <button type="button" id="btn-reg-back" class="btn-link">Volver al inicio de sesión</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

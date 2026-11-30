@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Gran Molino - Mi Perfil</title>
+  <link rel="stylesheet" href="perfil.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-left">
+        <div class="mini-logo">
+          <svg viewBox="0 0 64 64" width="22" height="22" fill="none" stroke="#18120e" stroke-width="5" stroke-linecap="round">
+            <line x1="18" y1="18" x2="46" y2="46" />
+            <line x1="46" y1="18" x2="18" y2="46" />
+          </svg>
+        </div>
+        <div class="brand-info">
+          <span class="brand-title">EL GRAN MOLINO</span>
+          <span class="brand-role" id="header-role">Rol: Panadero</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="page-header">
+        <h1>Mi perfil</h1>
+      </div>
+      <section class="card profile-card mb-14">
+        <div class="avatar-initials" id="perf-iniciales">SR</div>
+        <h2 class="profile-name" id="perf-nombre">Sofia Ramos</h2>
+        <p class="muted-sub" id="perf-usuario">Usuario: Sofia</p>
+
+        <div class="role-badge-box mt-14" id="perf-rol-badge">
+          Rol asignado: Panadero
+        </div>
+      </section>
+      <section class="card mb-18">
+        <p class="desc-text" id="perf-funcion-panadero">
+          Tu rol permite registrar producción y mermas, y consultar tus propios registros.
+        </p>
+
+        <div class="divider-line"></div>
+
+        <strong class="sub-heading">Funciones del administrador</strong>
+        <p class="muted-sub">Proveedores, stock y reportes: administrador.</p>
+      </section>
+
+      <button type="button" id="btn-logout-perfil" class="btn-outline">Cerrar sesión</button>
+    </main>
+
+    <nav class="bottom-nav">
+      <a href="inicio.html" class="nav-item">Inicio</a>
+      <a href="misregistros.html" class="nav-item">Mis registros</a>
+      <a href="merma.html" class="nav-item">Merma</a>
+      <a href="perfil.html" class="nav-item active">Mi perfil</a>
+    </nav>
+  </div>
+  <script src="perfil.js"></script>
+</body>
+</html>

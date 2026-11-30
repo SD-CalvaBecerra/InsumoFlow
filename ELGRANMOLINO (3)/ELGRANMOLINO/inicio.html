@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Gran Molino - Inicio</title>
+  <link rel="stylesheet" href="inicio.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-left">
+        <div class="mini-logo">
+          <svg viewBox="0 0 64 64" width="22" height="22" fill="none" stroke="#18120e" stroke-width="5" stroke-linecap="round">
+            <line x1="18" y1="18" x2="46" y2="46" />
+            <line x1="46" y1="18" x2="18" y2="46" />
+          </svg>
+        </div>
+        <div class="brand-info">
+          <span class="brand-title">EL GRAN MOLINO</span>
+          <span class="brand-role" id="header-role">Rol: ...</span>
+        </div>
+      </div>
+      <button type="button" id="btn-logout-top" class="logout-top-btn" style="display: none;">Cerrar sesión</button>
+    </header>
+    <main id="admin-inicio-view" class="main-content" style="display: none;">
+      <div class="page-header">
+        <h1>Vista general</h1>
+        <p class="page-subtitle">Datos de ejemplo · 13–19 oct</p>
+      </div>
+      <section class="card clickable-card" onclick="window.location.href='stock.html'">
+        <div class="card-row-between">
+          <div>
+            <span class="kicker">STOCK RESTANTE</span>
+            <div class="big-stat" id="admin-total-stock">91 kg</div>
+            <p class="muted-sub" id="admin-insumos-count">4 insumos en almacén</p>
+          </div>
+          <span class="action-chevron">Ver stock ›</span>
+        </div>
+      </section>
+      <div class="grid-two">
+        <section class="card clickable-card" onclick="window.location.href='avisos.html'">
+          <div class="stat-md" id="admin-avisos-count">2 avisos</div>
+          <p class="muted-sub">Mermas registradas</p>
+          <span class="action-chevron small-chev">Ver ›</span>
+        </section>
+
+        <section class="card clickable-card" onclick="window.location.href='proveerores.html'">
+          <div class="stat-md" id="admin-prov-count">4 proveedores</div>
+          <p class="muted-sub">Pedidos y contactos ›</p>
+        </section>
+      </div>
+      <section class="card">
+        <h2 class="card-heading">Último aviso de merma</h2>
+        <div class="inner-soft-box" id="admin-last-merma-box">
+          <!-- Renderizado dinámico -->
+        </div>
+        <button type="button" class="btn-primary mt-14" onclick="window.location.href='avisos.html'">Ver avisos de merma</button>
+      </section>
+      <section class="card clickable-card" onclick="window.location.href='reporte.html'">
+        <div class="card-row-between">
+          <div>
+            <strong class="title-sm">Reporte semanal ›</strong>
+            <p class="muted-sub" id="admin-weekly-summary">95 kg usados · 2,6 kg perdidos</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <main id="baker-inicio-view" class="main-content" style="display: none;">
+      <div id="baker-home-panel">
+        <div class="page-header">
+          <p class="greeting" id="baker-greeting">Hola, Sofia</p>
+          <h1 class="hero-title">Tu producción,<br>al día.</h1>
+        </div>
+
+        <section class="card task-card">
+          <span class="kicker">TU TAREA</span>
+          <h2 class="task-title">Registra lo que utilizaste</h2>
+          <p class="task-desc">Registra los insumos, los panes elaborados y las pérdidas de tu turno.</p>
+        </section>
+
+        <div class="action-stack">
+          <button type="button" id="btn-open-prod-form" class="btn-primary">Registrar producción</button>
+          <button type="button" class="btn-outline" onclick="window.location.href='misregistros.html'">Ver mis registros</button>
+          <button type="button" class="btn-outline" onclick="window.location.href='merma.html'">Registrar merma</button>
+        </div>
+
+        <div class="footer-note-box">
+          <strong>Tus registros, en un solo lugar</strong>
+          <p>El administrador recibe tus avisos de merma.</p>
+        </div>
+      </div>
+      <div id="baker-prod-form-panel" style="display: none;">
+        <button type="button" id="btn-cancel-prod" class="back-link">‹ Cancelar</button>
+        <div class="page-header">
+          <h1>Registrar producción</h1>
+          <p class="page-subtitle">Indica lo que usaste y cuánto elaboraste.</p>
+        </div>
+
+        <button type="button" id="btn-toggle-example" class="btn-outline mb-16">Completar ejemplo</button>
+
+        <div class="card mb-16">
+          <span class="kicker">PRODUCCIÓN</span>
+          <div class="form-row-inline mt-6">
+            <input type="text" id="prod-nombre" value="Pan francés" class="inline-title-input" />
+            <select id="prod-turno" class="mini-select">
+              <option value="Turno mañana">Turno mañana</option>
+              <option value="Turno tarde">Turno tarde</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card mb-16">
+          <label class="field-label" for="prod-cantidad">Cantidad de panes elaborados</label>
+          <div class="input-unit-wrap">
+            <input type="number" id="prod-cantidad" placeholder="Ingresa la cantidad" min="1" />
+            <span class="unit-tag">unidades</span>
+          </div>
+        </div>
+
+        <div class="card mb-16">
+          <h3 class="section-label">Insumos utilizados</h3>
+          <div class="insumo-input-row">
+            <span>Harina panadera</span>
+            <div class="small-unit-box">
+              <input type="number" step="0.01" min="0" id="ins-harina" placeholder="—" />
+              <span>kg</span>
+            </div>
+          </div>
+          <div class="insumo-input-row">
+            <span>Mantequilla sin sal</span>
+            <div class="small-unit-box">
+              <input type="number" step="0.01" min="0" id="ins-mantequilla" placeholder="—" />
+              <span>kg</span>
+            </div>
+          </div>
+          <div class="insumo-input-row">
+            <span>Levadura fresca</span>
+            <div class="small-unit-box">
+              <input type="number" step="0.01" min="0" id="ins-levadura" placeholder="—" />
+              <span>kg</span>
+            </div>
+          </div>
+          <div class="insumo-input-row">
+            <span>Azúcar rubia</span>
+            <div class="small-unit-box">
+              <input type="number" step="0.01" min="0" id="ins-azucar" placeholder="—" />
+              <span>kg</span>
+            </div>
+          </div>
+        </div>
+
+        <p id="prod-form-error" class="error-msg"></p>
+        <button type="button" id="btn-review-prod" class="btn-primary">Revisar registro</button>
+        <p class="tiny-hint">Usa el botón de ejemplo o ingresa tus cantidades reales.</p>
+      </div>
+      <div id="baker-prod-review-panel" style="display: none;">
+        <div class="page-header">
+          <h1>Revisa tu producción</h1>
+          <p class="page-subtitle">Confirma los datos antes de registrarlos.</p>
+        </div>
+
+        <div class="card mb-16" id="review-summary-card">
+        </div>
+
+        <p class="tiny-hint mb-12" id="review-responsable-text">Responsable: Sofia Ramos</p>
+        <button type="button" id="btn-confirm-prod" class="btn-primary">Confirmar registro</button>
+        <button type="button" id="btn-edit-prod" class="btn-outline mt-10">Volver a editar</button>
+      </div>
+      <div id="baker-prod-done-panel" style="display: none;">
+        <div class="success-banner">Registro completado</div>
+        <div class="page-header">
+          <h1>Resumen de producción</h1>
+          <p class="page-subtitle" id="done-subtitle">Pan francés · turno mañana</p>
+        </div>
+
+        <div class="card mb-16" id="done-summary-card">
+        </div>
+
+        <p class="tiny-hint mb-12" id="done-responsable-text">Responsable: Sofia Ramos</p>
+        <button type="button" class="btn-primary" onclick="window.location.href='misregistros.html'">Ir a mis registros</button>
+        <button type="button" id="btn-done-home" class="btn-outline mt-10">Volver al inicio</button>
+      </div>
+    </main>
+    <nav class="bottom-nav" id="bottom-nav"></nav>
+  </div>
+
+  <script src="inicio.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Gran Molino - Proveedores</title>
+  <link rel="stylesheet" href="proveedores.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-left">
+        <div class="mini-logo">
+          <svg viewBox="0 0 64 64" width="22" height="22" fill="none" stroke="#18120e" stroke-width="5" stroke-linecap="round">
+            <line x1="18" y1="18" x2="46" y2="46" />
+            <line x1="46" y1="18" x2="18" y2="46" />
+          </svg>
+        </div>
+        <div class="brand-info">
+          <span class="brand-title">EL GRAN MOLINO</span>
+          <span class="brand-role">Rol: Administrador</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div id="prov-main-panel">
+        <div class="page-header">
+          <h1>Proveedores</h1>
+          <p class="page-subtitle">Tus compras y contactos, juntos.</p>
+        </div>
+
+        <div class="segmented-control mb-16">
+          <button type="button" class="seg-btn active" data-tab="pedidos">Pedidos</button>
+          <button type="button" class="seg-btn" data-tab="proveedores">Proveedores</button>
+        </div>
+        <div id="tab-pedidos">
+          <button type="button" id="btn-open-crear-pedido" class="btn-primary mb-18">Crear pedido</button>
+
+          <div id="pedidos-activos-list"></div>
+
+          <div class="section-row-header">
+            <h3>Pedidos recientes</h3>
+            <button type="button" id="btn-toggle-all-pedidos" class="link-sm">Ver todos</button>
+          </div>
+          <div id="pedidos-recientes-list"></div>
+        </div>
+        <div id="tab-proveedores" style="display: none;">
+          <div class="search-box mb-14">
+            <input type="text" id="prov-search" placeholder="Buscar proveedor o insumo" />
+          </div>
+          <div id="proveedores-directory-list"></div>
+          <p class="tiny-hint">Selecciona un proveedor al crear tu pedido.</p>
+        </div>
+      </div>
+      <div id="prov-create-panel" style="display: none;">
+        <button type="button" id="btn-cancel-pedido" class="back-link">‹ Cancelar</button>
+        <div class="page-header">
+          <h1>Crear pedido</h1>
+        </div>
+
+        <div class="form-group">
+          <label for="ped-proveedor">Proveedor</label>
+          <select id="ped-proveedor"></select>
+        </div>
+
+        <div class="form-group">
+          <label for="ped-insumo">Insumo</label>
+          <select id="ped-insumo"></select>
+        </div>
+
+        <div class="grid-two-inputs">
+          <div class="form-group">
+            <label for="ped-cantidad">Cantidad (kg)</label>
+            <input type="number" id="ped-cantidad" value="100" min="1" step="1" />
+          </div>
+          <div class="form-group">
+            <label for="ped-precio">Precio por kg (S/)</label>
+            <input type="number" id="ped-precio" value="5.00" min="0.1" step="0.1" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="ped-entrega">Entrega estimada</label>
+          <input type="text" id="ped-entrega" value="03/11" placeholder="DD/MM" />
+        </div>
+
+        <div class="form-group">
+          <label for="ped-obs">Observación (opcional)</label>
+          <input type="text" id="ped-obs" placeholder="Entrega en almacén" />
+        </div>
+
+        <div class="total-bar mb-14">
+          <span>Total estimado</span>
+          <strong id="ped-total-display">S/ 500,00</strong>
+        </div>
+
+        <p id="ped-error" class="error-msg"></p>
+        <button type="button" id="btn-submit-pedido" class="btn-primary">Crear pedido</button>
+        <p class="tiny-hint">Al recibir el pedido se sumará automáticamente al stock y generará lote con fecha de vencimiento.</p>
+      </div>
+      <div id="prov-summary-panel" style="display: none;">
+        <div class="success-banner">Pedido creado</div>
+        <div class="page-header">
+          <h1>Resumen del pedido</h1>
+          <span class="kicker">ID del pedido</span>
+          <div class="order-big-id" id="sum-order-id">#0072</div>
+        </div>
+
+        <div class="card mb-16" id="sum-order-card"></div>
+
+        <p class="tiny-hint">Responsable: Administrador<br>El stock se actualizará al recibir el pedido.</p>
+        <button type="button" id="btn-back-pedidos" class="btn-primary mt-14">Volver a pedidos</button>
+      </div>
+    </main>
+    <nav class="bottom-nav">
+      <a href="inicio.html" class="nav-item">Inicio</a>
+      <a href="stock.html" class="nav-item">Stock</a>
+      <a href="proveerores.html" class="nav-item active">Proveedores</a>
+      <a href="avisos.html" class="nav-item">Avisos</a>
+      <a href="reporte.html" class="nav-item">Reporte</a>
+    </nav>
+  </div>
+
+  <script src="proveedores.js"></script>
+</body>
+</html>
